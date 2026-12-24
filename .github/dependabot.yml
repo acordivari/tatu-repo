@@ -23,6 +23,11 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet, so `npm run lint`
+      # crashes on it. Remove this once its peer range allows 7.x.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   # The Ruby base image in api/Dockerfile (keep api/.ruby-version in step).
   - package-ecosystem: docker
